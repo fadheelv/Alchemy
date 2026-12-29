@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND } from "@/demo/config";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -168,7 +169,7 @@ async function buildWhatsAppMessage(log: MaintenanceLog, machines: Machine[]): P
     `RUL Estimate : ${prediction.rul_estimate != null ? `${Math.round(safeN(prediction.rul_estimate))} cycles` : "—"}`,
     `AI Decision  : ${prediction.decision ?? "—"}`,
     ``,
-    `_Pesan ini dikirim otomatis dari Kerry Predictive Maintenance System_`,
+    `_Pesan ini dikirim otomatis dari ${BRAND} Predictive Maintenance System_`,
   ].filter((line) => line !== "").join("\n");
 
   return msg;

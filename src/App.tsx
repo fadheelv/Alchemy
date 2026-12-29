@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { DemoBanner } from "@/demo/demo-banner";
 
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
@@ -28,6 +29,7 @@ const App = () => (
       <Toaster />
       <Sonner position="top-right" />
       <BrowserRouter>
+        <DemoBanner />
         <AuthProvider>
           <Routes>
             <Route path="/auth" element={<Auth />} />

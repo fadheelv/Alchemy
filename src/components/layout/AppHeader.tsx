@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND } from "@/demo/config";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -219,7 +220,7 @@ export const AppHeader = () => {
           <div className="h-8 w-8 rounded-lg bg-gradient-primary flex items-center justify-center shadow-sm">
             <Activity className="h-4 w-4 text-primary-foreground" />
           </div>
-          <span className="font-display font-bold">Kerry</span>
+          <span className="font-display font-bold">{BRAND}</span>
         </div>
 
         {/* ── Search box ── */}

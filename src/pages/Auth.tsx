@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND, DEMO_EMAIL, IS_DEMO } from "@/demo/config";
+import { DemoSignIn } from "@/demo/demo-sign-in";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -124,6 +126,11 @@ const Auth = () => {
     }
   };
 
+  const openDemo = async () => {
+    await supabase.auth.signInWithPassword({ email: DEMO_EMAIL, password: "" });
+    navigate("/", { replace: true });
+  };
+
   const mapError = (raw: string): string => {
     if (!raw)
       return "Something went wrong. Please try again.";
@@ -167,7 +174,7 @@ const Auth = () => {
 
             <div>
               <div className="font-display font-bold text-xl">
-                Kerry
+                {BRAND}
               </div>
 
               <div className="text-xs uppercase tracking-widest opacity-80">
@@ -192,7 +199,7 @@ const Auth = () => {
         </div>
 
         <div className="relative text-xs opacity-70">
-          © Kerry Operations · SCADA · MES · ERP integrated
+          {IS_DEMO ? "Demo with made up data" : "© Kerry Operations"} · SCADA · MES · ERP integrated
         </div>
       </div>
 
@@ -205,10 +212,11 @@ const Auth = () => {
             </div>
 
             <span className="font-display font-bold text-lg">
-              Kerry
+              {BRAND}
             </span>
           </div>
 
+          {IS_DEMO ? <DemoSignIn onSignIn={openDemo} /> : <>
           <h2 className="text-2xl font-display font-bold">
             {mode === "signin"
               ? "Welcome back"
@@ -337,6 +345,7 @@ const Auth = () => {
           >
             ← Back to home
           </Link>
+          </>}
         </Card>
       </div>
     </div>

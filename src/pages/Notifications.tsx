@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND } from "@/demo/config";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -130,7 +131,7 @@ function buildWAMessage(n: EnrichedNotif): string {
       "Lanjutkan pemantauan rutin sesuai SOP."
     }`,
     ``,
-    `_Pesan otomatis dari Kerry Predictive Maintenance System_`,
+    `_Pesan otomatis dari ${BRAND} Predictive Maintenance System_`,
   ].filter((l) => l !== "").join("\n");
 
   return lines;

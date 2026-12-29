@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND, IS_DEMO } from "@/demo/config";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -477,15 +478,15 @@ const Settings = () => {
           </div>
           <div>
             <h3 className="font-semibold">System Information</h3>
-            <p className="text-xs text-muted-foreground">Info teknis sistem Kerry Predictive Maintenance</p>
+            <p className="text-xs text-muted-foreground">Info teknis sistem {BRAND} Predictive Maintenance</p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { label: "Backend AI",    value: "FastAPI + Uvicorn",    icon: <Zap className="h-4 w-4 text-primary" />              },
-            { label: "AI Model",      value: "XGBoost (RUL)",        icon: <Cpu className="h-4 w-4 text-primary" />              },
-            { label: "Database",      value: "Supabase (PostgreSQL)", icon: <Database className="h-4 w-4 text-primary" />        },
+            { label: "Backend AI",    value: IS_DEMO ? "Simulated in the browser" : "FastAPI + Uvicorn",    icon: <Zap className="h-4 w-4 text-primary" />              },
+            { label: "AI Model",      value: IS_DEMO ? "Simple rules, not the real model" : "XGBoost (RUL)",        icon: <Cpu className="h-4 w-4 text-primary" />              },
+            { label: "Database",      value: IS_DEMO ? "Made up data in this tab" : "Supabase (PostgreSQL)", icon: <Database className="h-4 w-4 text-primary" />        },
             { label: "Sensor Update", value: "Every 5s (live)",       icon: <Activity className="h-4 w-4 text-status-healthy" /> },
           ].map((item) => (
             <div key={item.label} className="rounded-lg bg-muted/30 border border-border/50 p-3">

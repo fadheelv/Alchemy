@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND } from "@/demo/config";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/StatusBadge";
@@ -302,7 +303,7 @@ const MachineDetail = () => {
       `✅ *REKOMENDASI*`,
       `• ${recommendation}`,
       ``,
-      `_Kerry Predictive Maintenance System_`,
+      `_${BRAND} Predictive Maintenance System_`,
     ].filter(Boolean).join("\n");
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
     setShowWA(false); setTechPhone("");

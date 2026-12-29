@@ -2,6 +2,20 @@
 // Flow: Frontend kirim sensor data → FastAPI hitung → Simpan ke Supabase → Web narik dari Supabase
 
 import { supabase } from "@/integrations/supabase/client";
+import { IS_DEMO } from "@/demo/config";
+
+const AI_URL = "http://localhost:8000";
+
+/** The public demo has no AI server, so it answers in the browser instead. */
+async function callAI(path: string, body: unknown): Promise<Response> {
+  const init = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  };
+  if (IS_DEMO) return (await import("@/demo/client")).demoAiFetch(path, init);
+  return fetch(`${AI_URL}${path}`, init);
+}
 
 // ==========================================
 // 1. INTERFACE UNTUK PREDICT
@@ -135,11 +149,7 @@ export async function analyzeWithAI(
     // Sanitize payload — pastikan tidak ada NaN/Infinity sebelum dikirim ke FastAPI
     const cleanPayload = sanitizePayload(sensorData as unknown as Record<string, unknown>);
 
-    const response = await fetch("http://localhost:8000/predict", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(cleanPayload),
-    });
+    const response = await callAI("/predict", cleanPayload);
 
     if (!response.ok) {
       const errText = await response.text();
@@ -238,11 +248,7 @@ export async function fetchDashboardStats(
       cleanStats.rul_history = [0];
     }
 
-    const response = await fetch("http://localhost:8000/dashboard-stats", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(cleanStats),
-    });
+    const response = await callAI("/dashboard-stats", cleanStats);
 
     if (!response.ok) {
       const errText = await response.text();

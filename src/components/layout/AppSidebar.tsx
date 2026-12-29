@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND, IS_DEMO } from "@/demo/config";
 import {
   LayoutDashboard, Cpu, AlertTriangle, TrendingDown,
   Wrench, SlidersHorizontal, Bell, Settings, Factory,
@@ -9,7 +10,7 @@ import {
 } from "lucide-react";
 
 // ── Nav items ─────────────────────────────────────────────────────────
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { to: "/",             icon: LayoutDashboard,  label: "Dashboard",       end: true  },
   { to: "/machines",     icon: Cpu,              label: "Machines"                    },
   { to: "/anomalies",    icon: AlertTriangle,    label: "Anomalies"                   },
@@ -99,10 +100,16 @@ export const AppSidebar = () => {
       {/* ── Brand ── */}
       <div className="h-16 flex items-center gap-3 px-5 border-b shrink-0">
         <div className="h-9 w-9 rounded-xl flex items-center justify-center overflow-hidden shrink-0">
-          <img src="/kerry.png" alt="Kerry Logo" className="h-full w-full object-contain" />
+          {IS_DEMO ? (
+            <span className="h-full w-full bg-gradient-primary flex items-center justify-center">
+              <Factory className="h-5 w-5 text-primary-foreground" />
+            </span>
+          ) : (
+            <img src="/kerry.png" alt="Kerry Logo" className="h-full w-full object-contain" />
+          )}
         </div>
         <div className="leading-tight min-w-0">
-          <div className="font-display font-bold text-base tracking-tight">Kerry</div>
+          <div className="font-display font-bold text-base tracking-tight">{BRAND}</div>
           <div className="text-[10px] uppercase tracking-widest text-muted-foreground truncate">
             Predictive Maintenance
           </div>
