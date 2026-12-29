@@ -1,5 +1,7 @@
 # Alchemy – Kerry Predictive Maintenance Platform
 
+**[Open the demo](https://alchemy-demo-alpha.vercel.app)**, no account needed. The data is made up and the predictions are simulated.
+
 ## Overview
 
 Alchemy is a web based predictive maintenance platform developed for the AI Open Innovation Challenge 2026. The platform enables manufacturing companies to monitor machine health, analyze operational data, and support predictive maintenance through a centralized application.
