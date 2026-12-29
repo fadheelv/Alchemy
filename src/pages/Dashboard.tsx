@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
+import { IS_DEMO } from "@/demo/config";
 import { fetchDashboardStats } from "@/lib/ai-engine";
 
 // ── Types ────────────────────────────────────────────────────────────
@@ -287,10 +288,12 @@ const Dashboard = () => {
             <span className={`h-2 w-2 rounded-full ${l.color}`} />{l.label}
           </span>
         ))}
-        <span className="text-muted-foreground text-[11px] flex items-center gap-1 px-2">
-          <Zap className="h-3 w-3" />
-          Health Score diambil dari kolom <code className="bg-muted px-1 rounded">health_score</code> di tabel <code className="bg-muted px-1 rounded">machines</code>, di-update setiap tick oleh simulator via FastAPI
-        </span>
+        {!IS_DEMO && (
+          <span className="text-muted-foreground text-[11px] flex items-center gap-1 px-2">
+            <Zap className="h-3 w-3" />
+            Health Score diambil dari kolom <code className="bg-muted px-1 rounded">health_score</code> di tabel <code className="bg-muted px-1 rounded">machines</code>, di-update setiap tick oleh simulator via FastAPI
+          </span>
+        )}
       </div>
 
       {/* ── Middle Row ── */}

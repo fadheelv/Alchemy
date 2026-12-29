@@ -9,6 +9,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip,
   AreaChart, Area, ReferenceLine,
 } from "recharts";
+import { IS_DEMO } from "@/demo/config";
 import { analyzeWithAI, PredictRequest, AIInsight } from "@/lib/ai-engine";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -208,12 +209,14 @@ const Simulator = () => {
             Wear Simulator
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
-            Simulasikan kondisi operasi dan prediksi dampaknya terhadap RUL via FastAPI AI model.
+            {IS_DEMO
+              ? "Change the operating conditions and see how they affect the remaining useful life. Predictions here are simulated."
+              : "Simulasikan kondisi operasi dan prediksi dampaknya terhadap RUL via FastAPI AI model."}
           </p>
         </div>
 
         {/* Machine selector */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 text-sm">
             <Cpu className="h-4 w-4 text-muted-foreground" />
             <select

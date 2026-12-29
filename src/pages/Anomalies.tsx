@@ -290,7 +290,7 @@ const Anomalies = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Filter className="h-4 w-4 text-muted-foreground" />
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {(["all", "critical", "warning", "info"] as const).map((s) => (
               <Button
                 key={s}
